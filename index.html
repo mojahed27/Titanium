@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Titanium</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<script src="https://www.paypal.com/sdk/js?client-id=YOUR_PAYPAL_CLIENT_ID&currency=USD"></script>
+<script src="https://js.stripe.com/v3/"></script>
+</head>
+<body style="background: linear-gradient(135deg, #f0f0f0, #d9e0f0);" class="text-gray-800 font-sans">
+
+<header class="w-full bg-white shadow-md fixed top-0 left-0 z-50">
+  <div class="max-w-7xl mx-auto flex justify-between items-center p-4">
+    <div class="flex items-center space-x-2">
+      <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgdmlld0JveD0iMCAwIDEwMCAxMDAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CiAgPHBhdGggZD0iTTUwLDEwIEM3MCwxMCw5MCwyNSw5MCw1MCBDOTAsNzUsNzAsOTAsNTAsOTAgQzMwLDkwLDEwLDc1LDEwLDUwIEMxMCwyNSwzMCwxMCw1MCwxMCIgZmlsbD0icmVkIiBzdHJva2U9ImJsYWNrIiBzdHJva2Utd2lkdGg9IjIiIC8+CiAgPHBhdGggZD0iTTMwLDU1IEw3MCw0NSBMNjAsNjAgTDQwLDQwIiBmaWxsPSIjMDA4MDAiLz4KPC9zdmc+" alt="Titanium Logo" class="h-10">
+    </div>
+    <nav class="space-x-4 flex items-center">
+      <button onclick="showSection('home')" class="hover:text-red-600">الرئيسية</button>
+      <button onclick="showSection('about')" class="hover:text-red-600">من نحن</button>
+      <button onclick="toggleLogin()" class="hover:text-blue-600 ml-2 font-semibold">تسجيل الدخول / إنشاء حساب</button>
+      <button onclick="showSection('os')" class="hover:text-red-600">TitaniumOS</button>
+      <button onclick="showSection('office')" class="hover:text-red-600">Titanium Office</button>
+      <button onclick="showSection('support')" class="hover:text-red-600">الدعم</button>
+      <button onclick="showSection('contact')" class="hover:text-red-600">تواصل معنا</button>
+    </nav>
+  </div>
+</header>
+
+<main class="pt-24">
+<section id="home" class="max-w-7xl mx-auto p-6">
+<h1 class="text-3xl font-bold text-red-700 mb-4">آخر أخبار شركة Titanium</h1>
+<p class="text-lg">نظام التشغيل TitaniumOS قيد التطوير وسيصدر قريبًا، مع مكتبة Titanium Office ونظام الملفات TitaniumFS.</p>
+</section>
+
+<section id="about" class="max-w-7xl mx-auto p-6 hidden">
+<h2 class="text-2xl font-bold text-red-700 mb-4">من نحن</h2>
+<p class="text-lg leading-relaxed">
+شركة Titanium، تم تأسيسها على يد مجاهد محمد شيخ زيد وبكر كارم محاميد في تاريخ 1.8.2025،
+صدر/قريبا نظام التشغيل: TitaniumOS والمكتبة Titanium Office ونظام الملفات TitaniumFS.
+</p>
+</section>
+
+<section id="login" class="max-w-md mx-auto p-6 hidden bg-white rounded shadow mt-6">
+<h2 class="text-2xl font-bold text-red-700 mb-4">تسجيل الدخول / إنشاء حساب</h2>
+<div id="g_id_onload" data-client_id="YOUR_GOOGLE_CLIENT_ID" data-login_uri="" data-auto_prompt="false"></div>
+<div class="g_id_signin" data-type="standard"></div>
+</section>
+
+<section id="os" class="max-w-7xl mx-auto p-6 hidden">
+<h2 class="text-2xl font-bold text-red-700 mb-4">TitaniumOS</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="p-4 border rounded-lg shadow bg-white">
+<h3 class="text-xl font-semibold mb-2">إضافة رابط نسخة جديدة</h3>
+<button onclick="openPasswordModal('os')" class="bg-red-600 text-white px-4 py-2 rounded">إضافة رابط</button>
+</div>
+<div class="p-4 border rounded-lg shadow bg-white">
+<h3 class="text-xl font-semibold mb-2">تحميل النسخة</h3>
+<select id="osVersion" class="border rounded w-full p-2 mb-2">
+<option value="https://example.com/TitaniumOS_1.0.zip">TitaniumOS 1.0</option>
+<option value="https://example.com/TitaniumOS_1.1.zip">TitaniumOS 1.1</option>
+</select>
+<div id="paypal-button-os"></div>
+<button onclick="payStripe('os')" class="bg-purple-600 text-white px-4 py-2 rounded mt-2">ادفع عبر بطاقة</button>
+</div>
+</div>
+</section>
+
+<section id="office" class="max-w-7xl mx-auto p-6 hidden">
+<h2 class="text-2xl font-bold text-red-700 mb-4">Titanium Office</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="p-4 border rounded-lg shadow bg-white">
+<h3 class="text-xl font-semibold mb-2">إضافة رابط نسخة جديدة</h3>
+<button onclick="openPasswordModal('office')" class="bg-red-600 text-white px-4 py-2 rounded">إضافة رابط</button>
+</div>
+<div class="p-4 border rounded-lg shadow bg-white">
+<h3 class="text-xl font-semibold mb-2">تحميل النسخة</h3>
+<select id="officeVersion" class="border rounded w-full p-2 mb-2">
+<option value="https://example.com/TitaniumOffice_1.0.zip">Titanium Office 1.0</option>
+<option value="https://example.com/TitaniumOffice_1.1.zip">Titanium Office 1.1</option>
+</select>
+<div id="paypal-button-office"></div>
+<button onclick="payStripe('office')" class="bg-purple-600 text-white px-4 py-2 rounded mt-2">ادفع عبر بطاقة</button>
+</div>
+</div>
+</section>
+
+<section id="support" class="max-w-7xl mx-auto p-6 hidden">
+<h2 class="text-2xl font-bold text-red-700 mb-4">الدعم</h2>
+<ul class="list-disc list-inside text-lg space-y-2">
+<li>دعم TitaniumOS يمتد الى 5 سنوات وتدريجيا تزداد مدة الدعم.</li>
+<li>دعم Titanium Office يمتد الى 10 سنوات فقط.</li>
+</ul>
+</section>
+
+<section id="contact" class="max-w-7xl mx-auto p-6 hidden">
+<h2 class="text-2xl font-bold text-red-700 mb-4">تواصل معنا</h2>
+<p class="text-lg">Gmail: <a href="mailto:mojahedsheikhzaid.23@gmail.com" class="text-blue-600">mojahedsheikhzaid.23@gmail.com</a></p>
+<p class="text-lg">WhatsApp: <a href="https://wa.me/972529604363" class="text-blue-600">+972529604363</a></p>
+</section>
+
+<!-- Password Modal -->
+<div id="passwordModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center">
+<div class="bg-white p-6 rounded-lg shadow max-w-md w-full">
+<h3 class="text-xl font-bold mb-4">إدخال كلمة المرور</h3>
+<input type="password" id="passwordInput" class="border rounded w-full p-2 mb-4" placeholder="كلمة المرور">
+<div class="flex justify-end space-x-2">
+<button onclick="closePasswordModal()" class="bg-gray-300 px-4 py-2 rounded">إلغاء</button>
+<button onclick="checkPassword()" class="bg-red-600 text-white px-4 py-2 rounded">تأكيد</button>
+</div>
+<p id="passwordError" class="text-red-600 mt-2 hidden">كلمة المرور غير صحيحة</p>
+<div id="fileUploadContainer" class="hidden mt-4">
+<input type="text" id="linkInput" class="border p-2 w-full rounded mb-2" placeholder="ضع رابط النسخة هنا (حتى 8GB)">
+<button onclick="addVersion()" class="bg-green-600 text-white px-4 py-2 rounded w-full">إضافة الرابط</button>
+</div>
+</div>
+</div>
+<script>
+function showSection(id) {
+  document.querySelectorAll("main section").forEach(sec => sec.classList.add("hidden"));
+  document.getElementById(id).classList.remove("hidden");
+}
+
+// Login
+function toggleLogin() {
+  document.querySelectorAll("main section").forEach(sec => sec.classList.add("hidden"));
+  document.getElementById("login").classList.toggle("hidden");
+}
+
+// Password Modal
+let currentProduct = "";
+function openPasswordModal(product) {
+  currentProduct = product;
+  document.getElementById("passwordModal").classList.remove("hidden");
+  document.getElementById("passwordModal").classList.add("flex");
+}
+function closePasswordModal() {
+  document.getElementById("passwordModal").classList.add("hidden");
+  document.getElementById("passwordModal").classList.remove("flex");
+  document.getElementById("passwordError").classList.add("hidden");
+  document.getElementById("fileUploadContainer").classList.add("hidden");
+  document.getElementById("passwordInput").value = "";
+  document.getElementById("linkInput").value = "";
+}
+function checkPassword() {
+  const input = document.getElementById("passwordInput").value;
+  if(input === "19952009") {
+    document.getElementById("passwordError").classList.add("hidden");
+    document.getElementById("fileUploadContainer").classList.remove("hidden");
+  } else {
+    document.getElementById("passwordError").classList.remove("hidden");
+  }
+}
+function addVersion() {
+  const link = document.getElementById("linkInput").value;
+  if(!link) { alert("ضع رابط النسخة أولاً"); return; }
+  const select = currentProduct === "os" ? document.getElementById("osVersion") : document.getElementById("officeVersion");
+  const newOption = document.createElement("option");
+  newOption.value = link;
+  newOption.text = link.split("/").pop();
+  select.add(newOption);
+  alert("تم إضافة النسخة بنجاح");
+  closePasswordModal();
+}
+
+// PayPal Buttons
+paypal.Buttons({
+  createOrder: function(data, actions) {
+    return actions.order.create({
+      purchase_units: [{ amount: { value: '250.00' } }]
+    });
+  },
+  onApprove: function(data, actions) {
+    return actions.order.capture().then(function(details) {
+      const productSelect = currentDownload === "os" ? document.getElementById("osVersion") : document.getElementById("officeVersion");
+      const link = productSelect.value;
+      window.location.href = link;
+    });
+  }
+}).render('#paypal-button-os');
+paypal.Buttons({
+  createOrder: function(data, actions) {
+    return actions.order.create({
+      purchase_units: [{ amount: { value: '250.00' } }]
+    });
+  },
+  onApprove: function(data, actions) {
+    return actions.order.capture().then(function(details) {
+      const link = document.getElementById("officeVersion").value;
+      window.location.href = link;
+    });
+  }
+}).render('#paypal-button-office');
+
+function payStripe(product) {
+  alert("Stripe سيتم دمجه هنا - ضع مفتاحك العام والخاص من لوحة Stripe");
+  const link = product === "os" ? document.getElementById("osVersion").value : document.getElementById("officeVersion").value;
+  window.location.href = link;
+}
+</script>
+</body>
+</html>
